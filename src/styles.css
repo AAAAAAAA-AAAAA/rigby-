@@ -1,0 +1,435 @@
+:root {
+  font-family: "Nunito", sans-serif;
+  color: #2f241d;
+  background:
+    radial-gradient(circle at top, rgba(255, 243, 204, 0.9), transparent 30%),
+    linear-gradient(180deg, #fffaf0 0%, #f9eadb 50%, #f6dfd0 100%);
+  line-height: 1.5;
+  font-weight: 500;
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: none;
+  cursor: pointer;
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  border: 1px solid rgba(85, 56, 43, 0.15);
+  border-radius: 18px;
+  background: rgba(255, 253, 250, 0.96);
+  padding: 0.9rem 1rem;
+  color: #3c2d23;
+}
+
+textarea {
+  resize: vertical;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.page-shell {
+  position: relative;
+  overflow: hidden;
+  min-height: 100vh;
+  padding: 2rem 1rem 4rem;
+}
+
+.background-orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(12px);
+  opacity: 0.5;
+}
+
+.orb-a {
+  top: -3rem;
+  left: -2rem;
+  width: 18rem;
+  height: 18rem;
+  background: rgba(255, 204, 128, 0.8);
+}
+
+.orb-b {
+  right: -4rem;
+  top: 16rem;
+  width: 20rem;
+  height: 20rem;
+  background: rgba(255, 173, 173, 0.6);
+}
+
+.hero,
+.dashboard {
+  position: relative;
+  z-index: 1;
+  width: min(1200px, 100%);
+  margin: 0 auto;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1.3fr 0.9fr;
+  gap: 1.5rem;
+  align-items: stretch;
+  margin-bottom: 1.5rem;
+}
+
+.hero-copy,
+.buddy-card,
+.panel {
+  border: 1px solid rgba(109, 73, 54, 0.12);
+  background: rgba(255, 250, 244, 0.82);
+  backdrop-filter: blur(10px);
+  border-radius: 30px;
+  box-shadow: 0 18px 45px rgba(112, 78, 57, 0.12);
+}
+
+.hero-copy {
+  padding: 2rem;
+}
+
+.eyebrow,
+.panel-kicker,
+.pill,
+.buddy-tip span,
+.chat-bubble span {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.74rem;
+  font-weight: 800;
+}
+
+.hero h1,
+.panel h2,
+.buddy-card h2 {
+  margin: 0;
+  font-family: "Bagel Fat One", cursive;
+  line-height: 1.05;
+  color: #5b3524;
+}
+
+.hero h1 {
+  margin-top: 0.4rem;
+  font-size: clamp(2.5rem, 5vw, 4.8rem);
+}
+
+.hero-text {
+  max-width: 55ch;
+  margin: 1rem 0 1.5rem;
+  font-size: 1.05rem;
+}
+
+.hero-actions,
+.timer-actions,
+.source-actions,
+.panel-heading,
+.chat-form,
+.stack-form {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.primary-button,
+.ghost-button,
+.list-item,
+.flashcard {
+  border-radius: 18px;
+  transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+}
+
+.primary-button {
+  background: linear-gradient(135deg, #ff9b71, #ff6b6b);
+  color: white;
+  padding: 0.9rem 1.2rem;
+  font-weight: 800;
+  box-shadow: 0 12px 24px rgba(255, 107, 107, 0.22);
+}
+
+.ghost-button {
+  background: rgba(255, 237, 224, 0.9);
+  color: #6d4736;
+  padding: 0.9rem 1.1rem;
+  font-weight: 800;
+}
+
+.primary-button:hover,
+.ghost-button:hover,
+.list-item:hover,
+.flashcard:hover {
+  transform: translateY(-2px);
+}
+
+.buddy-card {
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background:
+    linear-gradient(180deg, rgba(255, 226, 201, 0.95), rgba(255, 245, 235, 0.95)),
+    rgba(255, 250, 244, 0.8);
+}
+
+.buddy-sticker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 9rem;
+  border-radius: 24px;
+  background:
+    radial-gradient(circle at top, rgba(255, 255, 255, 0.9), transparent 50%),
+    linear-gradient(135deg, #ffd6a5, #ffc6c6);
+  font-size: clamp(2rem, 6vw, 3rem);
+  text-align: center;
+}
+
+.buddy-name {
+  margin-bottom: 0.2rem;
+  font-weight: 800;
+}
+
+.buddy-tip {
+  margin-top: 1rem;
+  border-radius: 22px;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.55);
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2rem;
+}
+
+.panel {
+  padding: 1.35rem;
+}
+
+.panel-wide {
+  grid-column: span 2;
+}
+
+.panel-heading {
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1rem;
+}
+
+.pill {
+  border-radius: 999px;
+  background: rgba(255, 225, 196, 0.9);
+  padding: 0.45rem 0.7rem;
+  color: #7a4d38;
+}
+
+.chat-feed,
+.list-stack,
+.library-grid,
+.flashcard-grid,
+.ideas-grid {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.chat-feed {
+  max-height: 18rem;
+  overflow: auto;
+  padding-right: 0.25rem;
+}
+
+.chat-bubble {
+  max-width: 80%;
+  padding: 1rem;
+  border-radius: 20px;
+}
+
+.chat-bubble p {
+  margin: 0.2rem 0 0;
+}
+
+.chat-bubble.buddy {
+  background: rgba(255, 231, 214, 0.9);
+}
+
+.chat-bubble.user {
+  background: rgba(255, 248, 235, 0.95);
+  margin-left: auto;
+}
+
+.chat-form {
+  margin-top: 1rem;
+}
+
+.chat-form input {
+  flex: 1;
+}
+
+.timer-display {
+  margin: 1rem 0;
+  font-family: "Bagel Fat One", cursive;
+  font-size: clamp(3rem, 8vw, 4.3rem);
+  color: #7c4535;
+}
+
+.muted {
+  color: rgba(66, 43, 32, 0.7);
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.calendar-labels {
+  margin-bottom: 0.6rem;
+  color: rgba(78, 55, 42, 0.7);
+  text-align: center;
+}
+
+.calendar-day {
+  display: grid;
+  place-items: center;
+  min-height: 2.7rem;
+  border-radius: 16px;
+  background: rgba(255, 253, 250, 0.8);
+}
+
+.calendar-day.today {
+  background: linear-gradient(135deg, #ffbe98, #ff8fab);
+  color: white;
+  font-weight: 800;
+}
+
+.stack-form,
+.source-form {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.list-item {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  background: rgba(255, 253, 250, 0.88);
+  padding: 1rem;
+}
+
+.list-item div,
+.source-header {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.list-item span,
+.source-card p,
+.idea-card p {
+  color: rgba(69, 44, 32, 0.78);
+}
+
+.list-item.done {
+  background: rgba(237, 255, 233, 0.9);
+}
+
+.library-grid,
+.flashcard-grid,
+.ideas-grid {
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.source-card,
+.idea-card {
+  border-radius: 22px;
+  padding: 1rem;
+  background: rgba(255, 253, 248, 0.92);
+  border: 1px solid rgba(112, 78, 57, 0.08);
+}
+
+.source-actions {
+  margin-top: 0.85rem;
+}
+
+.flashcard {
+  min-height: 11rem;
+  text-align: left;
+  padding: 1rem;
+  background:
+    linear-gradient(180deg, rgba(255, 239, 225, 0.95), rgba(255, 252, 247, 0.95)),
+    white;
+}
+
+.flashcard span {
+  display: block;
+  margin-bottom: 0.7rem;
+  text-transform: uppercase;
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  font-weight: 800;
+  color: #8c5d48;
+}
+
+.flashcard strong {
+  font-size: 1rem;
+}
+
+.flashcard.flipped {
+  background:
+    linear-gradient(135deg, rgba(255, 214, 214, 0.95), rgba(255, 243, 223, 0.95)),
+    white;
+}
+
+@media (max-width: 980px) {
+  .hero,
+  .dashboard {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-wide {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .page-shell {
+    padding: 1rem 0.85rem 3rem;
+  }
+
+  .hero-copy,
+  .panel,
+  .buddy-card {
+    border-radius: 24px;
+  }
+
+  .hero-actions,
+  .timer-actions,
+  .source-actions,
+  .chat-form {
+    flex-direction: column;
+  }
+}
